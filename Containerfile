@@ -1,1 +1,1 @@
-FROM almalinux:10-minimal
+FROM ubuntu:noble
