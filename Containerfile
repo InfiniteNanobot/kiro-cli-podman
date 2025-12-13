@@ -13,6 +13,12 @@ RUN curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2
     && ./aws/install \
     && rm -rf awscliv2.zip aws
 
+# Install Kiro CLI using correct official command.
+RUN curl --proto "=https" --tlsv1.2 -sSf "https://desktop-release.q.us-east-1.amazonaws.com/1.22.0/kirocli-x86_64-linux.zip" -o "kirocli.zip" \
+    && unzip kirocli.zip \
+    && ./kirocli/install.sh --force --no-confirm \
+    && rm -rf kirocli.zip kirocli
+
 WORKDIR /workspace
 
 CMD ["bash"]
