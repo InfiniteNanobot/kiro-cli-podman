@@ -29,7 +29,7 @@ This repository provides a setup to run the Kiro CLI safely and easily inside a 
     Verify that the Kiro CLI is working correctly by running the following commands.
     ```
     podman compose exec kiro-cli kiro-cli --version
-    # should print: 1.22.0
+    # should print: 1.23.0
     ```
     This will start the interactive chat mode of the Kiro CLI inside the container.
 
