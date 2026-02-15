@@ -3,7 +3,7 @@ version: '3.8'
 
 services:
   kiro-cli:
-    image: kiro-cli:1.23.1
+    image: kiro-cli:1.26.0
     build:
       context: .
       dockerfile: Containerfile
