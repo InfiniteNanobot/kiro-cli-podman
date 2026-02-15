@@ -29,7 +29,7 @@
     次のコマンドで Kiro CLI が正しく動作していることを確認します。
     ```
     podman compose exec kiro-cli kiro-cli --version
-    # should print: 1.23.0
+    # should print: 1.26.0
     ```
     これにより、コンテナ内で Kiro CLI の対話モードが起動します。
 
