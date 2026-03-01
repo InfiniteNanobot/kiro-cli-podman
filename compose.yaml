@@ -1,5 +1,4 @@
 # compose.yaml
-version: '3.8'
 
 services:
   kiro-cli:
