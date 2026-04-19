@@ -1,6 +1,6 @@
 FROM ubuntu:jammy
 
-ARG KIRO_CLI_VERSION=1.26.2
+ARG KIRO_CLI_VERSION=2.0.1
 ENV KIRO_CLI_VERSION=${KIRO_CLI_VERSION}
 
 RUN apt-get update && apt-get install -y \
@@ -24,7 +24,5 @@ RUN curl --proto "=https" --tlsv1.2 -sSf "https://desktop-release.q.us-east-1.am
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 ENV PATH="/root/.cargo/bin:${PATH}"
 RUN cargo install --locked --bin jj jj-cli
-
-WORKDIR /workspace
 
 CMD ["bash"]
