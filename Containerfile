@@ -1,6 +1,6 @@
 FROM ubuntu:jammy
 
-ARG KIRO_CLI_VERSION=1.26.2
+ARG KIRO_CLI_VERSION=2.0.1
 ENV KIRO_CLI_VERSION=${KIRO_CLI_VERSION}
 
 RUN apt-get update && apt-get install -y \
@@ -8,6 +8,15 @@ RUN apt-get update && apt-get install -y \
     unzip \
     git \
     build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install GitHub CLI
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+        | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
+    && chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+        > /etc/apt/sources.list.d/github-cli.list \
+    && apt-get update && apt-get install -y gh \
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" \
@@ -24,7 +33,5 @@ RUN curl --proto "=https" --tlsv1.2 -sSf "https://desktop-release.q.us-east-1.am
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 ENV PATH="/root/.cargo/bin:${PATH}"
 RUN cargo install --locked --bin jj jj-cli
-
-WORKDIR /workspace
 
 CMD ["bash"]
