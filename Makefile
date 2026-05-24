@@ -3,7 +3,7 @@
 # Container runtime (docker or podman)
 CONTAINER_RUNTIME ?= docker
 IMAGE_NAME := kiro-cli
-IMAGE_TAG := 1.26.2
+IMAGE_TAG := 2.4.1
 CONTAINER_NAME := kiro-cli
 
 # Detect compose command
