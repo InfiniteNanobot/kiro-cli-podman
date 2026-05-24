@@ -1,6 +1,6 @@
 FROM ubuntu:jammy
 
-ARG KIRO_CLI_VERSION=2.0.1
+ARG KIRO_CLI_VERSION=2.4.1
 ENV KIRO_CLI_VERSION=${KIRO_CLI_VERSION}
 
 RUN apt-get update && apt-get install -y \
