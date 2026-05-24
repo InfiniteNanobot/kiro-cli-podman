@@ -1,45 +1,69 @@
 # kiro-cli-podman
 
-このリポジトリは、Podman コンテナ内で Kiro CLI を安全かつ簡単に実行するためのセットアップを提供します。ホスト環境を汚さず、分離された環境で Kiro CLI の全機能を利用できます。
+Kiro CLI をホストに直接インストールせず、Podman コンテナ内で実行するためのセットアップです。
+
+このリポジトリは Ubuntu Jammy ベースのイメージをビルドし、Kiro CLI 2.4.1、AWS CLI v2、GitHub CLI、Rust、jj をインストールします。現在のディレクトリはコンテナ内の `/workspace` にマウントされるため、分離された環境の中からこのリポジトリを操作できます。
 
 ## Features
 
-    Isolated Environment: コンテナ内に Kiro CLI と依存関係を閉じ込め、ホストシステムへの影響を最小限に抑えて環境をクリーンに保ちます。
+- Isolated environment: Kiro CLI と依存ツールをコンテナ内に閉じ込め、ホスト環境への影響を抑えます。
+- Reproducible setup: `Containerfile` と `compose.yaml` から同じイメージを再現できます。
+- Workspace mount: このリポジトリをコンテナ内の `/workspace` にマウントします。
+- Useful CLI tools included: Kiro CLI、AWS CLI v2、GitHub CLI、Rust、jj を同梱します。
 
-    Portability: Podman と公式の Podman Compose があれば、どのマシンでも同じセットアップを簡単に再現できます。
+## Requirements
 
-    Simple Setup: Containerfile と compose.yaml を使い、`podman compose up` コマンド一発で環境全体を構築できます。
-
-## Prerequisites
-
-    * Podman（バージョン 4.0 以上を推奨）
+- Linux x86_64
+- Podman 4.0 以降
+- `podman compose` として使える Podman Compose
 
 ## Quick Start
 
-    このリポジトリをクローンしてディレクトリに移動します。
-    ```
-    git clone https://gitlab.com/InfiniteNanobot/kiro-cli-podman.git
-    cd kiro-cli-podman
-    ```
+リポジトリをクローンして移動します。
 
-    コンテナをバックグラウンドでビルドして起動します。
-    ```
-    podman compose up -d
-    ```
-    次のコマンドで Kiro CLI が正しく動作していることを確認します。
-    ```
-    podman compose exec kiro-cli kiro-cli --version
-    ```
-    これにより、コンテナ内で Kiro CLI の対話モードが起動します。
+```bash
+git clone https://gitlab.com/InfiniteNanobot/kiro-cli-podman.git
+cd kiro-cli-podman
+```
 
-## Usage
-### Starting and Stopping the Container
+コンテナをビルドして起動します。
 
-    コンテナを起動するには:
-    ```
-    podman compose up -d
-    ```
-    コンテナを停止するには:
-    ```
-    podman compose down
-    ```
+```bash
+podman compose up -d
+```
+
+インストールされた Kiro CLI のバージョンを確認します。
+
+```bash
+podman compose exec kiro-cli kiro-cli --version
+```
+
+コンテナ内でシェルを開きます。
+
+```bash
+podman compose exec kiro-cli bash
+```
+
+## Common Commands
+
+コンテナを起動します。
+
+```bash
+podman compose up -d
+```
+
+コンテナを停止します。
+
+```bash
+podman compose down
+```
+
+`Containerfile` や Kiro CLI のバージョンを変更したあと、イメージを再ビルドします。
+
+```bash
+podman compose build --no-cache
+```
+
+## Version Updates
+
+Kiro CLI のバージョンは `Containerfile` の `KIRO_CLI_VERSION` で定義されています。`compose.yaml` のイメージタグと `Makefile` の `IMAGE_TAG` も同じバージョンに揃えることで、ビルド、起動、クリーンアップの各コマンドが同じイメージを参照します。
