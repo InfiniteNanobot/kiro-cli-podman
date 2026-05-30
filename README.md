@@ -2,14 +2,14 @@
 
 Run Kiro CLI in a Podman container without installing the CLI and its toolchain directly on your host.
 
-This repository builds an Ubuntu Jammy based image that includes Kiro CLI 2.4.1 and Deno. The current directory is mounted into the container as `/workspace`, so you can work on the repository from inside the isolated environment.
+This repository builds an Ubuntu Jammy based image that includes Kiro CLI 2.4.1, AWS CLI v2, and Deno. The current directory is mounted into the container as `/workspace`, so you can work on the repository from inside the isolated environment.
 
 ## Features
 
 - Isolated environment: keeps Kiro CLI and its dependencies inside the container.
 - Reproducible setup: builds the same image from `Containerfile` and `compose.yaml` on any supported machine.
 - Workspace mount: mounts this repository at `/workspace` in the container.
-- Slim image: includes only Kiro CLI and Deno.
+- Slim image: includes only Kiro CLI, AWS CLI v2, and Deno.
 
 ## Requirements
 

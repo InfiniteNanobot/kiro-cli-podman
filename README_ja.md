@@ -2,14 +2,14 @@
 
 Kiro CLI をホストに直接インストールせず、Podman コンテナ内で実行するためのセットアップです。
 
-このリポジトリは Ubuntu Jammy ベースのイメージをビルドし、Kiro CLI 2.4.1 と Deno をインストールします。現在のディレクトリはコンテナ内の `/workspace` にマウントされるため、分離された環境の中からこのリポジトリを操作できます。
+このリポジトリは Ubuntu Jammy ベースのイメージをビルドし、Kiro CLI 2.4.1、AWS CLI v2、Deno をインストールします。現在のディレクトリはコンテナ内の `/workspace` にマウントされるため、分離された環境の中からこのリポジトリを操作できます。
 
 ## Features
 
 - Isolated environment: Kiro CLI と依存ツールをコンテナ内に閉じ込め、ホスト環境への影響を抑えます。
 - Reproducible setup: `Containerfile` と `compose.yaml` から同じイメージを再現できます。
 - Workspace mount: このリポジトリをコンテナ内の `/workspace` にマウントします。
-- Slim image: Kiro CLI と Deno のみを同梱します。
+- Slim image: Kiro CLI、AWS CLI v2、Deno のみを同梱します。
 
 ## Requirements
 
