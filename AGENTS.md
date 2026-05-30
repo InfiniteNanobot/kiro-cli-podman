@@ -8,7 +8,7 @@ Provide a safe and easy setup to run Kiro CLI inside a Podman container. Minimiz
 
 ## Key Files
 
-- `Containerfile`: Container image definition based on Ubuntu Jammy. Installs AWS CLI v2 and Kiro CLI v1.22.0
+- `Containerfile`: Container image definition based on Ubuntu Jammy. Installs Deno and Kiro CLI v2.4.1
 - `compose.yaml`: Podman Compose configuration. Includes workspace mount and timezone settings (Asia/Tokyo)
 - `README.md`: English documentation
 - `README_ja.md`: Japanese documentation (simplified version)
