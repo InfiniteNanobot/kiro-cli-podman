@@ -2,7 +2,7 @@
 
 services:
   kiro-cli:
-    image: kiro-cli:2.6.0
+    image: kiro-cli:2.13.0
     build:
       context: .
       dockerfile: Containerfile
