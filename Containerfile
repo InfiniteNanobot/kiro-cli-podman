@@ -1,6 +1,6 @@
 FROM almalinux:10.2
 
-ARG KIRO_CLI_VERSION=2.13.0
+ARG KIRO_CLI_VERSION=2.16.0
 ENV KIRO_CLI_VERSION=${KIRO_CLI_VERSION}
 
 RUN dnf install -y 'dnf-command(config-manager)' \
